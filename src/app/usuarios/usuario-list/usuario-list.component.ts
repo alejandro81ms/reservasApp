@@ -1,0 +1,77 @@
+import { AuthService } from '../../core/services/auth.service';
+import { Component, OnInit, inject } from '@angular/core';
+import { Rol, ROL_LABELS, ROLES, UsuarioResponse } from '../../core/models/usuario.model';
+import { UsuarioService } from '../usuario.service';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { UsuarioFormComponent } from '../usuario-form/usuario-form.component';
+
+
+@Component({
+  selector: 'app-usuario-list',
+  standalone: false,
+  templateUrl: './usuario-list.component.html',
+  styleUrl: './usuario-list.component.scss'
+})
+export class UsuarioListComponent implements OnInit {
+
+  actual = inject(AuthService).getUsername();
+  columnas = ['username', 'roles', 'acciones'];
+  usuarios: UsuarioResponse[] = [];
+  cargando = false;
+
+  readonly rolAdmin = ROLES[0];
+  readonly rolLabels = ROL_LABELS;
+
+  constructor(
+    private usuarioService: UsuarioService,
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
+  ) { }
+
+  ngOnInit(): void {
+    this.buscar();
+  }
+
+  getRolLabel(rol: Rol): string { return this.rolLabels[rol]; }
+
+  buscar(): void {
+    this.cargando = true;
+    this.usuarioService.listar().subscribe({
+      next: (data) => {
+        this.usuarios = data;
+        this.cargando = false;
+      },
+      error: () => {
+        this.cargando = false;
+      }
+    });
+  }
+
+  abrirFormulario(usuario?: UsuarioResponse): void {
+    const ref = this.dialog.open(UsuarioFormComponent, {
+      width: '450px',
+      data: usuario ?? null
+    });
+
+    ref.afterClosed().subscribe((guardado) => {
+      if (guardado) this.buscar();
+    });
+  }
+
+  eliminar(usuario: UsuarioResponse): void {
+    if (!confirm(`¿Eliminar al usuario "${usuario.username}"?`)) return;
+
+    this.usuarioService.eliminar(usuario.id).subscribe({
+      next: () => {
+        this.mostrarMensaje('Usuario eliminado correctamente');
+        this.buscar();
+      },
+      error: () => {}
+    });
+  }
+
+  private mostrarMensaje(mensaje: string): void {
+    this.snackBar.open(mensaje, 'Cerrar', { duration: 3000 });
+  }
+}

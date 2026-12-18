@@ -1,0 +1,35 @@
+<header class="cabecera">
+  <h1>Habitaciones</h1>
+  <button mat-flat-button *ngIf="admin" (click)="abrirFormulario()" [disabled]="cargando">
+    <mat-icon>add</mat-icon>Registrar habitación
+  </button>
+</header>
+<mat-spinner *ngIf="cargando" diameter="36"></mat-spinner>
+<button *ngIf="fallo" mat-button (click)="buscar()">Reintentar</button>
+<section *ngIf="!cargando && !fallo">
+  <p *ngIf="!filas.length">Sin registros.</p>
+  
+  <div class="tabla" *ngIf="filas.length">
+    <table>
+      <thead><tr><th>Número</th><th>Tipo</th><th>Precio por noche</th><th>Capacidad</th><th>Estado</th><th *ngIf="admin">Acciones</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let x of filas">
+          <td>{{ x.numero }}</td>
+          <td>{{ x.tipo }}</td>
+          <td>{{ x.precio | currency:'MXN' }}</td>
+          <td>{{ x.capacidad }}</td>
+          <td><span class="estado">{{ x.estadoHabitacion }}</span></td>
+          <td class="acciones" *ngIf="admin">
+            <mat-select *ngIf="x.estadoHabitacion !== 'Ocupada'" placeholder="Cambiar estado" aria-label="Cambiar estado"
+              (selectionChange)="cambiarEstado(x, $event.value, 'Cambiar estado'); selector.value = null" #selector>
+              <mat-option *ngFor="let e of estados" [value]="e.id" [disabled]="e.nombre === x.estadoHabitacion">{{ e.nombre }}</mat-option>
+            </mat-select>
+            <button mat-icon-button aria-label="Editar" matTooltip="Editar" (click)="abrirFormulario(x)"><mat-icon>edit</mat-icon></button>
+            <button mat-icon-button *ngIf="admin && x.estadoHabitacion !== 'Ocupada'" aria-label="Eliminar" matTooltip="Eliminar" (click)="eliminar(x)"><mat-icon>delete</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+</section>

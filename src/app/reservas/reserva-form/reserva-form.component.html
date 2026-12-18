@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>{{ data ? 'Editar' : 'Registrar' }} reserva</h2>
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <mat-dialog-content>
+    <mat-spinner *ngIf="cargando" diameter="28"></mat-spinner>
+    <p *ngIf="!cargando && !huespedes.length">Registra un huésped antes de reservar.</p>
+    <p *ngIf="!cargando && !habitaciones.length">No hay habitaciones disponibles.</p>
+    <div class="campos">
+      <mat-form-field appearance="outline">
+        <mat-label>Huésped</mat-label>
+        <mat-select formControlName="idHuesped">
+          <mat-option *ngFor="let h of huespedes" [value]="h.id">{{ h.nombre }} {{ h.apellido }} · {{ h.numeroDocumento }}</mat-option>
+        </mat-select>
+        <mat-error>{{ form.get('idHuesped')?.getError('servidor') || 'Elige un huésped' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Habitación</mat-label>
+        <mat-select formControlName="idHabitacion">
+          <mat-option *ngFor="let h of habitaciones" [value]="h.id">{{ h.numero }} · {{ h.tipo }} · {{ h.capacidad }} personas · {{ h.precio | currency:'MXN' }}</mat-option>
+        </mat-select>
+        <mat-error>{{ form.get('idHabitacion')?.getError('servidor') || 'Elige una habitación' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de entrada</mat-label>
+        <input matInput type="date" formControlName="fechaEntrada">
+        <mat-error>{{ form.get('fechaEntrada')?.getError('servidor') || 'Fecha obligatoria' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de salida</mat-label>
+        <input matInput type="date" formControlName="fechaSalida">
+        <mat-error>{{ form.get('fechaSalida')?.getError('servidor') || 'Fecha obligatoria' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Personas</mat-label>
+        <input matInput type="number" formControlName="numeroPersonas">
+        <mat-error>{{ form.get('numeroPersonas')?.getError('servidor') || 'Entero mayor que cero' }}</mat-error>
+      </mat-form-field>
+    </div>
+    <mat-error *ngIf="form.hasError('fechas')">La salida debe ser posterior a la entrada.</mat-error>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="guardando">Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="guardando || cargando">Guardar</button>
+  </mat-dialog-actions>
+</form>

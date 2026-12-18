@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.elevation-classes();
+@include mat.app-background();
+
+:root {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+.dark-theme {
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+  ));
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+.cabecera { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+.cabecera h1 { flex:1; margin:0; font-size:1.65rem; font-weight:500; }
+.tabla { overflow:auto; border:1px solid var(--mat-sys-outline-variant); border-radius:16px; margin-bottom:24px; }
+.tabla table { width:100%; border-collapse:collapse; background:var(--mat-sys-surface); font-size:14px; }
+.tabla th, .tabla td { text-align:left; padding:16px; white-space:nowrap; }
+.tabla th { background:var(--mat-sys-surface-container); font-weight:500; }
+.tabla td { border-top:1px solid var(--mat-sys-outline-variant); }
+.tabla tr:hover { background:var(--mat-sys-surface-container-low); }
+.acciones .mat-mdc-select { width:165px; }
+.estado { background:var(--mat-sys-secondary-container); color:var(--mat-sys-on-secondary-container); padding:5px 10px; border-radius:15px; font-size:12px; }
+.campos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:14px; padding-top:8px; }
+.campos mat-form-field { min-width:0; }

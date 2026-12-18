@@ -1,0 +1,14 @@
+<h1 class="titulo-pagina">Panel de control</h1>
+<p class="subtitulo">Resumen del hotel</p>
+<div class="grid-cards">
+  <mat-card *ngFor="let t of tarjetas" class="card-metrica">
+    <mat-card-content>
+      <mat-icon class="icono">{{ t.icono }}</mat-icon>
+      <div>
+        <p class="numero">{{ (t.total | async) ?? '—' }}</p>
+        <p class="etiqueta">{{ t.titulo }}</p>
+      </div>
+    </mat-card-content>
+    <mat-card-actions><a mat-button [routerLink]="'/' + t.ruta">Ver {{ t.ruta === 'huespedes' ? 'huéspedes' : t.ruta }}</a></mat-card-actions>
+  </mat-card>
+</div>

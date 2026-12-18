@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>{{ data ? 'Editar' : 'Registrar' }} huésped</h2>
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <mat-dialog-content>
+    <div class="campos">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput type="text" formControlName="nombre">
+        <mat-error>{{ form.get('nombre')?.getError('servidor') || 'De 2 a 50 caracteres' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Apellido</mat-label>
+        <input matInput type="text" formControlName="apellido">
+        <mat-error>{{ form.get('apellido')?.getError('servidor') || 'De 2 a 50 caracteres' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput type="email" formControlName="email">
+        <mat-error>{{ form.get('email')?.getError('servidor') || 'Correo válido de hasta 100 caracteres' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput type="tel" formControlName="telefono">
+        <mat-error>{{ form.get('telefono')?.getError('servidor') || 'Escribe 10 dígitos' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de documento</mat-label>
+        <mat-select formControlName="idTipoDocumento">
+          <mat-option *ngFor="let tipo of ['INE','Licencia','Pasaporte']; index as i" [value]="i + 1">{{ tipo }}</mat-option>
+        </mat-select>
+        <mat-error>{{ form.get('idTipoDocumento')?.getError('servidor') || 'Elige un documento' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Número de documento</mat-label>
+        <input matInput type="text" formControlName="numeroDocumento">
+        <mat-error>{{ form.get('numeroDocumento')?.getError('servidor') || 'De 8 a 20 caracteres' }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Nacionalidad</mat-label>
+        <input matInput type="text" formControlName="nacionalidad">
+        <mat-error>{{ form.get('nacionalidad')?.getError('servidor') || 'De 2 a 100 caracteres' }}</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="guardando">Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="guardando">Guardar</button>
+  </mat-dialog-actions>
+</form>

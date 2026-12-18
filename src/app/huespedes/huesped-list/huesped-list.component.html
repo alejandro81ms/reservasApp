@@ -1,0 +1,32 @@
+<header class="cabecera">
+  <h1>Huéspedes</h1>
+  <button mat-flat-button (click)="abrirFormulario()" [disabled]="cargando">
+    <mat-icon>add</mat-icon>Registrar huésped
+  </button>
+</header>
+<mat-spinner *ngIf="cargando" diameter="36"></mat-spinner>
+<button *ngIf="fallo" mat-button (click)="buscar()">Reintentar</button>
+<section *ngIf="!cargando && !fallo">
+  <p *ngIf="!filas.length">Sin registros.</p>
+  
+  <div class="tabla" *ngIf="filas.length">
+    <table>
+      <thead><tr><th>Huésped</th><th>Correo</th><th>Teléfono</th><th>Documento</th><th>Nacionalidad</th><th>Acciones</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let x of filas">
+          <td>{{ x.nombre }} {{ x.apellido }}</td>
+          <td>{{ x.email }}</td>
+          <td>{{ x.telefono }}</td>
+          <td>{{ x.tipoDocumento }} · {{ x.numeroDocumento }}</td>
+          <td>{{ x.nacionalidad }}</td>
+          <td class="acciones">
+
+            <button mat-icon-button aria-label="Editar" matTooltip="Editar" (click)="abrirFormulario(x)"><mat-icon>edit</mat-icon></button>
+            <button mat-icon-button *ngIf="admin" aria-label="Eliminar" matTooltip="Eliminar" (click)="eliminar(x)"><mat-icon>delete</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+</section>

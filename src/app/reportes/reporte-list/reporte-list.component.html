@@ -1,0 +1,33 @@
+<header class="cabecera">
+  <h1>Reportes de reservas</h1>
+  <button mat-button [disabled]="cargando || !agrupado" (click)="buscar(false)">Histórico</button>
+  <button mat-button [disabled]="cargando || agrupado" (click)="buscar(true)">Por estado</button>
+</header>
+<mat-spinner *ngIf="cargando" diameter="36"></mat-spinner>
+<button *ngIf="fallo" mat-button (click)="buscar(agrupado)">Reintentar</button>
+<section *ngIf="!cargando && !fallo">
+  <p *ngIf="!grupos.length">Sin registros.</p>
+  <ng-container *ngFor="let grupo of grupos">
+  <h2>{{ grupo.titulo }} · {{ grupo.filas.length }}</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th>Reserva</th><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Personas</th><th>Por noche</th><th>Total</th><th>Estado</th><th>Registro</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let x of grupo.filas">
+          <td>#{{ x.id }}</td>
+          <td>{{ x.huesped.nombre }} {{ x.huesped.apellido }}</td>
+          <td>{{ x.habitacion.numero }}</td>
+          <td>{{ x.fechaEntrada }}</td>
+          <td>{{ x.fechaSalida }}</td>
+          <td>{{ x.numeroPersonas }}</td>
+          <td>{{ x.precioNoche | currency:'MXN' }}</td>
+          <td><strong>{{ x.precioTotal | currency:'MXN' }}</strong></td>
+          <td><span class="estado">{{ x.estado }}</span></td>
+          <td>{{ x.estadoRegistro }}</td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </ng-container>
+</section>

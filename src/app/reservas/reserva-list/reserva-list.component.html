@@ -1,0 +1,38 @@
+<header class="cabecera">
+  <h1>Reservas</h1>
+  <button mat-flat-button (click)="abrirFormulario()" [disabled]="cargando">
+    <mat-icon>add</mat-icon>Registrar reserva
+  </button>
+</header>
+<mat-spinner *ngIf="cargando" diameter="36"></mat-spinner>
+<button *ngIf="fallo" mat-button (click)="buscar()">Reintentar</button>
+<section *ngIf="!cargando && !fallo">
+  <p *ngIf="!filas.length">Sin registros.</p>
+  
+  <div class="tabla" *ngIf="filas.length">
+    <table>
+      <thead><tr><th>Reserva</th><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Personas</th><th>Por noche</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let x of filas">
+          <td>#{{ x.id }}</td>
+          <td>{{ x.huesped.nombre }} {{ x.huesped.apellido }}</td>
+          <td>{{ x.habitacion.numero }}</td>
+          <td>{{ x.fechaEntrada }}</td>
+          <td>{{ x.fechaSalida }}</td>
+          <td>{{ x.numeroPersonas }}</td>
+          <td>{{ x.precioNoche | currency:'MXN' }}</td>
+          <td><strong>{{ x.precioTotal | currency:'MXN' }}</strong></td>
+          <td><span class="estado">{{ x.estado }}</span></td>
+          <td class="acciones">
+            <button mat-button *ngIf="x.idEstado === 1" (click)="cambiarEstado(x, 2, 'Realizar check-in')">Check-in</button>
+            <button mat-button *ngIf="x.idEstado === 2" (click)="cambiarEstado(x, 3, 'Realizar check-out')">Check-out</button>
+            <button mat-button *ngIf="x.idEstado === 1" (click)="cambiarEstado(x, 4, 'Cancelar')">Cancelar</button>
+            <button mat-icon-button *ngIf="x.idEstado === 1 || x.idEstado === 2" aria-label="Editar" matTooltip="Editar" (click)="abrirFormulario(x)"><mat-icon>edit</mat-icon></button>
+            <button mat-icon-button *ngIf="admin && (x.idEstado === 3 || x.idEstado === 4)" aria-label="Eliminar" matTooltip="Eliminar" (click)="eliminar(x)"><mat-icon>delete</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+</section>

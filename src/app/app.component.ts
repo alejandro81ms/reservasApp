@@ -7,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'reservasApp';
+  title = 'Mundo';
+  title2 = 'Alejandro';
 }
